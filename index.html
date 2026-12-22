@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTask - Task Manager</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101522;
+  color:#f1f5f9;
+}
+.container{max-width:850px;margin:60px auto;padding:24px}
+header{margin-bottom:35px}
+h1{font-size:38px;margin-bottom:8px}
+.subtitle{color:#94a3b8}
+.panel{
+  background:#1b2435;
+  padding:25px;
+  border-radius:16px;
+  border:1px solid #334155;
+}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{
+  flex:1;min-width:180px;padding:14px;
+  border-radius:9px;border:1px solid #475569;
+  background:#101522;color:white;font-size:15px
+}
+button{
+  padding:13px 20px;border:0;border-radius:9px;
+  background:#6366f1;color:white;
+  font-weight:bold;cursor:pointer
+}
+button:hover{opacity:.85}
+.stats{display:flex;gap:15px;margin:20px 0}
+.stat{
+  flex:1;background:#101522;padding:15px;
+  border-radius:10px;color:#94a3b8
+}
+.stat strong{display:block;color:white;font-size:24px;margin-top:8px}
+ul{padding:0;list-style:none}
+li{
+  display:flex;align-items:center;gap:12px;
+  padding:15px;margin:10px 0;
+  background:#101522;border-radius:9px;
+  border:1px solid #334155
+}
+li.done .task{text-decoration:line-through;color:#64748b}
+.task{flex:1;overflow-wrap:anywhere}
+.delete{background:#dc3545;padding:9px 12px}
+.empty{text-align:center;color:#94a3b8;padding:25px}
+footer{text-align:center;color:#64748b;margin-top:30px}
+@media(max-width:550px){
+ .container{margin:20px auto;padding:15px}
+ .stats{gap:7px}.stat{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>⚡ SmartTask</h1>
+<p class="subtitle">Organizează-ți ideile. Realizează mai mult.</p>
+</header>
+
+<section class="panel">
+<h2>Adaugă o sarcină</h2>
+<form id="taskForm">
+<input id="taskInput" placeholder="Ce ai de făcut astăzi?" required>
+<button type="submit">+ Adaugă</button>
+</form>
+
+<div class="stats">
+<div class="stat">Total<strong id="total">0</strong></div>
+<div class="stat">Finalizate<strong id="completed">0</strong></div>
+<div class="stat">În așteptare<strong id="pending">0</strong></div>
+</div>
+
+<h2>Lista mea</h2>
+<ul id="taskList"></ul>
+<p id="empty" class="empty">Nu ai încă sarcini. Adaugă prima ta sarcină!</p>
+</section>
+
+<footer>SmartTask · Open Source Project · 2026</footer>
+</div>
+
+<script>
+let tasks = JSON.parse(localStorage.getItem("smarttask") || "[]");
+
+const form = document.getElementById("taskForm");
+const input = document.getElementById("taskInput");
+const list = document.getElementById("taskList");
+
+function save(){
+  localStorage.setItem("smarttask",JSON.stringify(tasks));
+  render();
+}
+
+function render(){
+  list.innerHTML="";
+  tasks.forEach(task=>{
+    const li=document.createElement("li");
+    if(task.done) li.classList.add("done");
+
+    const checkbox=document.createElement("input");
+    checkbox.type="checkbox";
+    checkbox.checked=task.done;
+    checkbox.style.flex="0 0 18px";
+    checkbox.addEventListener("change",()=>{
+      task.done=checkbox.checked;
+      save();
+    });
+
+    const span=document.createElement("span");
+    span.className="task";
+    span.textContent=task.text;
+
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="Șterge";
+    del.addEventListener("click",()=>{
+      tasks=tasks.filter(t=>t.id!==task.id);
+      save();
+    });
+
+    li.append(checkbox,span,del);
+    list.appendChild(li);
+  });
+
+  document.getElementById("total").textContent=tasks.length;
+  document.getElementById("completed").textContent=
+    tasks.filter(t=>t.done).length;
+  document.getElementById("pending").textContent=
+    tasks.filter(t=>!t.done).length;
+  document.getElementById("empty").style.display=
+    tasks.length?"none":"block";
+}
+
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  const text=input.value.trim();
+  if(!text)return;
+  tasks.push({
+    id:Date.now(),
+    text,
+    done:false
+  });
+  input.value="";
+  save();
+});
+
+render();
+</script>
+</body>
+</html>
