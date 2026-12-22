@@ -1,483 +1,388 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101522">
-<title>SmartTask 2.0</title>
-<style>
-:root{
- --bg:#0b1020;--panel:#151e30;--card:#1c2940;
- --border:#2c3b54;--text:#f1f5f9;--muted:#9aa9bd;
- --accent:#818cf8;--green:#34d399;--red:#fb7185;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif;min-height:100vh;
-}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.container{max-width:1100px;margin:0 auto;padding:36px 22px}
-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-h1{font-size:30px;margin:0}
-.subtitle{color:var(--muted);margin:7px 0}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.btn{
- border:1px solid var(--border);border-radius:9px;
- padding:10px 14px;background:var(--card);color:var(--text)
-}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#101522;font-weight:700}
-.btn.danger{color:var(--red)}
-.panel{
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;padding:22px;margin-bottom:20px
-}
-h2{font-size:18px;margin:0 0 17px}
-.form-grid{
- display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;
- gap:10px
-}
-input,select{
- min-width:0;width:100%;padding:12px;
- background:var(--bg);border:1px solid var(--border);
- color:var(--text);border-radius:9px
-}
-input:focus,select:focus{outline:2px solid var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
-.stat{background:var(--bg);border:1px solid var(--border);padding:16px;border-radius:11px}
-.stat span{color:var(--muted);font-size:13px}
-.stat strong{display:block;font-size:26px;margin-top:8px}
-.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:17px}
-.task-list{display:grid;gap:10px}
-.task{
- display:flex;align-items:center;gap:12px;
- padding:14px;background:var(--bg);
- border:1px solid var(--border);border-radius:10px
-}
-.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--green)}
-.task-main{flex:1;min-width:0}
-.task-name{font-weight:600;overflow-wrap:anywhere}
-.task.done .task-name{text-decoration:line-through;color:var(--muted)}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:12px}
-.tag{padding:4px 8px;border-radius:20px;background:var(--card)}
-.high{color:#fda4af}.medium{color:#fcd34d}.low{color:#86efac}
-.task-buttons{display:flex;gap:6px}
-.icon-btn{border:0;background:var(--card);color:var(--text);padding:8px 10px;border-radius:8px}
-.empty{text-align:center;color:var(--muted);padding:30px}
-.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}
-.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.day-name{text-align:center;color:var(--muted);font-size:12px;padding:8px 0}
-.day{
- min-height:72px;background:var(--bg);border:1px solid var(--border);
- border-radius:8px;padding:7px;font-size:13px
-}
-.day.today{border-color:var(--accent)}
-.day.selected{background:#283657;border-color:var(--accent)}
-.day small{display:block;color:var(--green);margin-top:5px;overflow-wrap:anywhere}
-.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
-footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-#fileInput{display:none}
-@media(max-width:750px){
- .form-grid{grid-template-columns:1fr 1fr}
- .form-grid input:first-child{grid-column:1/-1}
- .stats{grid-template-columns:repeat(2,1fr)}
- .toolbar{grid-template-columns:1fr}
- header{align-items:flex-start;flex-direction:column}
- .day{min-height:58px;padding:4px;font-size:11px}
- .day small{font-size:9px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>SmartTask 3.0</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1020;--panel:#151e30;--card:#1b2940;--border:#2d3b53;--text:#eef2ff;--muted:#9aa9bd;--accent:#818cf8;--green:#34d399;--red:#fb7185;--yellow:#fbbf24}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17233d 0,var(--bg) 58%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}.brand h1{font-size:30px;margin:0;letter-spacing:-.7px}.brand h1 span{color:var(--accent)}.brand p{margin:6px 0 0;color:var(--muted)}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{border:1px solid var(--border);border-radius:10px;padding:10px 14px;background:var(--card);color:var(--text)}.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#101629;font-weight:750}.btn.danger{color:var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}.panel{background:rgba(21,30,48,.94);border:1px solid var(--border);border-radius:16px;padding:21px;margin-bottom:18px;box-shadow:0 12px 32px rgba(0,0,0,.12)}.panel h2{font-size:18px;margin:0 0 15px}.muted{color:var(--muted)}.hidden{display:none!important}.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;min-width:0;padding:12px 13px;border:1px solid var(--border);border-radius:10px;background:#0d1526;color:var(--text)}input:focus,select:focus{outline:2px solid rgba(129,140,248,.65);border-color:var(--accent)}.auth-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.message{margin-top:13px;padding:11px 13px;border-radius:10px;background:#202d43;color:#cbd5e1;font-size:14px;line-height:1.45}.message.error{background:rgba(251,113,133,.12);color:#fecdd3;border:1px solid rgba(251,113,133,.28)}.message.success{background:rgba(52,211,153,.1);color:#a7f3d0;border:1px solid rgba(52,211,153,.25)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{padding:16px;background:#0e1729;border:1px solid var(--border);border-radius:13px}.stat span{font-size:13px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:7px}.task-form{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:9px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px;margin-bottom:14px}.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:13px;background:#0e1729;border:1px solid var(--border);border-radius:12px}.task input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);flex:0 0 auto}.task-main{flex:1;min-width:0}.task-name{font-weight:650;overflow-wrap:anywhere}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--muted)}.tag{padding:4px 8px;border-radius:999px;background:var(--card)}.tag.high{color:#fda4af}.tag.medium{color:#fcd34d}.tag.low{color:#86efac}.task-actions{display:flex;gap:6px}.icon-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:7px 10px}.icon-btn:hover{border-color:var(--accent)}.empty{text-align:center;padding:25px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day-name{text-align:center;color:var(--muted);font-size:12px;padding:7px 0}.day{min-height:65px;text-align:left;background:#0e1729;border:1px solid var(--border);border-radius:8px;padding:7px;color:var(--text)}.day.today{border-color:var(--accent)}.day.selected{background:#283657;border-color:var(--accent)}.day small{display:block;color:var(--green);font-size:10px;margin-top:5px}.footer{text-align:center;color:#718096;font-size:12px;padding:12px}.userline{color:var(--muted);font-size:13px;overflow-wrap:anywhere}.separator{height:1px;background:var(--border);margin:16px 0}
+    @media(max-width:780px){.task-form{grid-template-columns:1fr 1fr}.task-form input:first-child{grid-column:1/-1}.task-form button{grid-column:1/-1}.stats{grid-template-columns:repeat(2,1fr)}.toolbar{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.auth-grid{grid-template-columns:1fr}.day{min-height:53px;padding:5px;font-size:12px}.day small{font-size:9px}.wrap{padding:22px 13px 35px}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<div class="container">
-<header>
- <div>
-  <h1>⚡ SmartTask <span style="color:#818cf8">2.0</span></h1>
-  <p class="subtitle" id="subtitle">Organizează-ți ideile. Realizează mai mult.</p>
- </div>
- <div class="actions">
-  <button class="btn" id="languageBtn">EN</button>
-  <button class="btn" id="exportBtn">↓ Export</button>
-  <button class="btn" id="importBtn">↑ Import</button>
-  <input id="fileInput" type="file" accept=".json,application/json">
- </div>
-</header>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><h1>⚡ SmartTask <span>3.0</span></h1><p id="tagline">Sarcinile tale, sincronizate în siguranță.</p></div>
+      <div class="top-actions"><button class="btn" id="langBtn" type="button">EN</button><span class="userline hidden" id="userEmail"></span><button class="btn danger hidden" id="logoutBtn" type="button">Deconectare</button></div>
+    </header>
 
-<section class="panel">
- <h2 id="formTitle">Adaugă o sarcină nouă</h2>
- <form id="taskForm" class="form-grid">
-  <input id="taskInput" maxlength="160" placeholder="Ce ai de făcut?" required>
-  <select id="priority">
-   <option value="medium">Medium</option>
-   <option value="high">High</option>
-   <option value="low">Low</option>
-  </select>
-  <select id="category">
-   <option value="Personal">Personal</option>
-   <option value="Work">Work</option>
-   <option value="Study">Study</option>
-   <option value="Other">Other</option>
-  </select>
-  <input id="dueDate" type="date" aria-label="Due date">
-  <button class="btn primary" id="submitBtn" type="submit">+ Adaugă</button>
- </form>
-</section>
+    <section class="panel" id="authPanel">
+      <h2 id="authTitle">Cont SmartTask</h2>
+      <p class="muted" id="authIntro">Creează un cont sau conectează-te pentru a-ți sincroniza sarcinile online.</p>
+      <div class="auth-grid">
+        <div class="field"><label for="email" id="emailLabel">Email</label><input id="email" type="email" autocomplete="email" placeholder="nume@exemplu.ro" required></div>
+        <div class="field"><label for="password" id="passwordLabel">Parolă</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="Cel puțin 8 caractere" required></div>
+      </div>
+      <div class="auth-actions"><button class="btn primary" id="loginBtn" type="button">Conectare</button><button class="btn" id="signupBtn" type="button">Creează cont</button></div>
+      <div id="authMessage" class="message hidden" role="status" aria-live="polite"></div>
+    </section>
 
-<div class="stats">
- <div class="stat"><span id="labelTotal">Total</span><strong id="total">0</strong></div>
- <div class="stat"><span id="labelDone">Finalizate</span><strong id="completed">0</strong></div>
- <div class="stat"><span id="labelPending">În așteptare</span><strong id="pending">0</strong></div>
- <div class="stat"><span id="labelOverdue">Întârziate</span><strong id="overdue">0</strong></div>
-</div>
+    <section id="appArea" class="hidden">
+      <section class="panel">
+        <h2 id="addTitle">Adaugă o sarcină</h2>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" maxlength="160" placeholder="Ce ai de făcut?" required>
+          <select id="priority" aria-label="Prioritate"><option value="medium">Medie</option><option value="high">Ridicată</option><option value="low">Scăzută</option></select>
+          <select id="category" aria-label="Categorie"><option value="Personal">Personal</option><option value="Work">Muncă</option><option value="Study">Studii</option><option value="Other">Altele</option></select>
+          <input id="dueDate" type="date" aria-label="Termen limită">
+          <button class="btn primary" id="addBtn" type="submit">+ Adaugă</button>
+        </form>
+        <div id="taskMessage" class="message hidden" role="status" aria-live="polite"></div>
+      </section>
 
-<section class="panel">
- <div class="section-title">
-  <h2 id="listTitle">Lista mea de sarcini</h2>
- </div>
- <div class="toolbar">
-  <input id="search" placeholder="Caută o sarcină...">
-  <select id="filter">
-   <option value="all">Toate sarcinile</option>
-   <option value="pending">În așteptare</option>
-   <option value="done">Finalizate</option>
-   <option value="overdue">Întârziate</option>
-  </select>
-  <select id="sort">
-   <option value="date">Sortează după termen</option>
-   <option value="priority">Sortează după prioritate</option>
-   <option value="newest">Cele mai noi</option>
-  </select>
- </div>
- <div id="taskList" class="task-list"></div>
- <p id="empty" class="empty">Nu ai încă sarcini. Adaugă prima ta sarcină!</p>
-</section>
+      <section class="stats">
+        <div class="stat"><span id="totalLabel">Total</span><strong id="total">0</strong></div>
+        <div class="stat"><span id="doneLabel">Finalizate</span><strong id="completed">0</strong></div>
+        <div class="stat"><span id="pendingLabel">În așteptare</span><strong id="pending">0</strong></div>
+        <div class="stat"><span id="overdueLabel">Întârziate</span><strong id="overdue">0</strong></div>
+      </section>
 
-<section class="panel">
- <div class="calendar-head">
-  <h2 id="calendarTitle">Calendar</h2>
-  <div class="actions">
-   <button class="btn" id="prevMonth">←</button>
-   <strong id="monthLabel"></strong>
-   <button class="btn" id="nextMonth">→</button>
-  </div>
- </div>
- <div class="calendar-grid" id="calendar"></div>
- <p class="subtitle" id="calendarHint">Apasă pe o zi pentru a vedea sarcinile scadente.</p>
- <div id="dayTasks"></div>
-</section>
+      <section class="panel">
+        <div class="section-head"><h2 id="listTitle">Sarcinile mele</h2><div class="top-actions"><button class="btn" id="exportBtn" type="button">↓ Export</button><button class="btn" id="importBtn" type="button">↑ Import</button><input id="fileInput" class="hidden" type="file" accept="application/json,.json"></div></div>
+        <div class="toolbar"><input id="search" placeholder="Caută sarcini..."><select id="filter"><option value="all">Toate</option><option value="pending">În așteptare</option><option value="done">Finalizate</option><option value="overdue">Întârziate</option></select><select id="sort"><option value="date">Sortează după termen</option><option value="priority">Sortează după prioritate</option><option value="newest">Cele mai noi</option></select></div>
+        <div id="taskList" class="task-list"></div><p id="empty" class="empty">Nu ai încă sarcini. Adaugă prima ta sarcină!</p>
+      </section>
 
-<footer>SmartTask 2.0 · Open Source · MIT License</footer>
-</div>
-
+      <section class="panel">
+        <div class="calendar-head"><h2 id="calendarTitle">Calendar</h2><div class="top-actions"><button class="btn" id="prevMonth" type="button">←</button><strong id="monthLabel"></strong><button class="btn" id="nextMonth" type="button">→</button></div></div>
+        <div class="calendar-grid" id="calendar"></div><p class="muted" id="calendarHint">Selectează o zi pentru a vedea sarcinile scadente.</p><div id="dayTasks"></div>
+      </section>
+    </section>
+    <footer class="footer">SmartTask 3.0 · Open source · Date sincronizate cu Supabase</footer>
+  </main>
 <script>
-"use strict";
+(() => {
+  'use strict';
 
-const $ = id => document.getElementById(id);
-const STORAGE_KEY = "smarttask";
-let tasks = [];
-let language = "ro";
-let calendarDate = new Date();
-let selectedDate = "";
+  // Public client configuration. Never put a Supabase secret/service-role key here.
+  const SUPABASE_URL = 'https://ayqczxvmhdouvixcajgy.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_-dTjoPDDzRJlAsEJGCZh1Q_Mr3rscJ4';
+  const REDIRECT_URL = 'https://kwonnn975.github.io/smarttask/';
 
-const translations = {
- ro:{
-  subtitle:"Organizează-ți ideile. Realizează mai mult.",
-  form:"Adaugă o sarcină nouă",placeholder:"Ce ai de făcut?",
-  add:"+ Adaugă",total:"Total",done:"Finalizate",
-  pending:"În așteptare",overdue:"Întârziate",
-  list:"Lista mea de sarcini",search:"Caută o sarcină...",
-  all:"Toate sarcinile",filterPending:"În așteptare",
-  filterDone:"Finalizate",filterOverdue:"Întârziate",
-  sortDate:"Sortează după termen",sortPriority:"Sortează după prioritate",
-  newest:"Cele mai noi",calendar:"Calendar",
-  hint:"Apasă pe o zi pentru a vedea sarcinile scadente.",
-  empty:"Nu există sarcini care să corespundă.",
-  delete:"Șterge",edit:"Editează",save:"Salvează",
-  cancel:"Anulează",noTasks:"Nu ai sarcini pentru această zi.",
-  exported:"Export realizat!",invalid:"Fișier JSON invalid.",
-  imported:"Import realizat!",confirmImport:"Înlocuiești sarcinile existente cu cele importate?",
-  high:"Ridicată",medium:"Medie",low:"Scăzută",
-  categories:{Personal:"Personal",Work:"Muncă",Study:"Studii",Other:"Altele"},
-  days:["Lu","Ma","Mi","Jo","Vi","Sâ","Du"]
- },
- en:{
-  subtitle:"Organize your ideas. Get more done.",
-  form:"Add a new task",placeholder:"What needs to be done?",
-  add:"+ Add",total:"Total",done:"Completed",
-  pending:"Pending",overdue:"Overdue",
-  list:"My tasks",search:"Search tasks...",
-  all:"All tasks",filterPending:"Pending",
-  filterDone:"Completed",filterOverdue:"Overdue",
-  sortDate:"Sort by due date",sortPriority:"Sort by priority",
-  newest:"Newest first",calendar:"Calendar",
-  hint:"Select a day to see its due tasks.",
-  empty:"No matching tasks found.",
-  delete:"Delete",edit:"Edit",save:"Save",
-  cancel:"Cancel",noTasks:"No tasks due on this day.",
-  exported:"Export complete!",invalid:"Invalid JSON file.",
-  imported:"Import complete!",confirmImport:"Replace existing tasks with imported tasks?",
-  high:"High",medium:"Medium",low:"Low",
-  categories:{Personal:"Personal",Work:"Work",Study:"Study",Other:"Other"},
-  days:["Mo","Tu","We","Th","Fr","Sa","Su"]
- }
-};
-
-function t(){return translations[language]}
-function today(){return new Date().toISOString().slice(0,10)}
-function isOverdue(task){
- return !!task.due && task.due < today() && !task.done;
-}
-function persist(){
- try{
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(tasks));
- }catch(e){alert("Could not save tasks in this browser.");}
- render();
-}
-function load(){
- try{
-  const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
-  tasks=Array.isArray(data)?data.filter(x=>
-   x && typeof x.text==="string" &&
-   typeof x.done==="boolean"
-  ).map(x=>({
-   id:String(x.id||Date.now()+Math.random()),
-   text:x.text.slice(0,160),
-   done:x.done,
-   priority:["high","medium","low"].includes(x.priority)?x.priority:"medium",
-   category:["Personal","Work","Study","Other"].includes(x.category)?x.category:"Other",
-   due:typeof x.due==="string"?x.due:"",
-   created:Number(x.created)||Date.now()
-  })):[];
- }catch(e){tasks=[];}
-}
-function renderStats(){
- $("total").textContent=tasks.length;
- $("completed").textContent=tasks.filter(x=>x.done).length;
- $("pending").textContent=tasks.filter(x=>!x.done).length;
- $("overdue").textContent=tasks.filter(isOverdue).length;
-}
-function renderTasks(){
- const query=$("search").value.toLowerCase().trim();
- const filter=$("filter").value;
- const sort=$("sort").value;
- let result=tasks.filter(task=>{
-  const matches=task.text.toLowerCase().includes(query);
-  const status=filter==="all" ||
-   (filter==="done"&&task.done) ||
-   (filter==="pending"&&!task.done) ||
-   (filter==="overdue"&&isOverdue(task));
-  return matches&&status;
- });
- const rank={high:0,medium:1,low:2};
- result.sort((a,b)=>{
-  if(sort==="priority")return rank[a.priority]-rank[b.priority];
-  if(sort==="newest")return b.created-a.created;
-  return (a.due||"9999").localeCompare(b.due||"9999");
- });
- const list=$("taskList");
- list.replaceChildren();
- $("empty").style.display=result.length?"none":"block";
- result.forEach(task=>{
-  const row=document.createElement("div");
-  row.className="task"+(task.done?" done":"");
-  const check=document.createElement("input");
-  check.type="checkbox";check.checked=task.done;
-  check.setAttribute("aria-label","Complete task");
-  check.addEventListener("change",()=>{
-   task.done=check.checked;persist();
-  });
-  const main=document.createElement("div");
-  main.className="task-main";
-  const name=document.createElement("div");
-  name.className="task-name";name.textContent=task.text;
-  const meta=document.createElement("div");
-  meta.className="meta";
-  const priority=document.createElement("span");
-  priority.className="tag "+task.priority;
-  priority.textContent=t()[task.priority];
-  const category=document.createElement("span");
-  category.className="tag";
-  category.textContent=t().categories[task.category]||task.category;
-  meta.append(priority,category);
-  if(task.due){
-   const date=document.createElement("span");
-   date.className="tag";
-   date.textContent=(isOverdue(task)?"⚠ ":"📅 ")+task.due;
-   meta.append(date);
+  const $ = (id) => document.getElementById(id);
+  const supabaseLib = window.supabase;
+  if (!supabaseLib || typeof supabaseLib.createClient !== 'function') {
+    showMessage('authMessage', 'Nu s-a încărcat biblioteca Supabase. Verifică conexiunea la internet și reîncarcă pagina.', 'error');
+    return;
   }
-  main.append(name,meta);
-  const buttons=document.createElement("div");
-  buttons.className="task-buttons";
-  const edit=document.createElement("button");
-  edit.className="icon-btn";edit.textContent="✎";
-  edit.title=t().edit;edit.setAttribute("aria-label",t().edit);
-  edit.addEventListener("click",()=>editTask(task));
-  const del=document.createElement("button");
-  del.className="icon-btn";del.textContent="×";
-  del.title=t().delete;del.setAttribute("aria-label",t().delete);
-  del.addEventListener("click",()=>{
-   if(confirm(t().delete+"?")){
-    tasks=tasks.filter(x=>x.id!==task.id);persist();
-   }
+  const db = supabaseLib.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
   });
-  buttons.append(edit,del);
-  row.append(check,main,buttons);
-  list.append(row);
- });
-}
-function editTask(task){
- const newText=prompt(t().edit+":",task.text);
- if(newText===null)return;
- if(!newText.trim())return;
- task.text=newText.trim().slice(0,160);
- const due=prompt("Due date (YYYY-MM-DD):",task.due||"");
- if(due!==null){
-  if(!due||/^\d{4}-\d{2}-\d{2}$/.test(due))task.due=due;
- }
- persist();
-}
-function renderCalendar(){
- const year=calendarDate.getFullYear();
- const month=calendarDate.getMonth();
- $("monthLabel").textContent=new Intl.DateTimeFormat(
-  language==="ro"?"ro-RO":"en-US",{month:"long",year:"numeric"}
- ).format(calendarDate);
- const grid=$("calendar");grid.replaceChildren();
- t().days.forEach(day=>{
-  const el=document.createElement("div");
-  el.className="day-name";el.textContent=day;grid.append(el);
- });
- const first=(new Date(year,month,1).getDay()+6)%7;
- const count=new Date(year,month+1,0).getDate();
- for(let i=0;i<first;i++){
-  const blank=document.createElement("div");grid.append(blank);
- }
- for(let d=1;d<=count;d++){
-  const date=year+"-"+String(month+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
-  const cell=document.createElement("button");
-  cell.type="button";cell.className="day";
-  if(date===today())cell.classList.add("today");
-  if(date===selectedDate)cell.classList.add("selected");
-  cell.textContent=d;
-  const due=tasks.filter(x=>x.due===date&&!x.done);
-  if(due.length){
-   const small=document.createElement("small");
-   small.textContent=due.length+" task"+(due.length===1?"":"s");
-   cell.append(small);
+
+  let currentUser = null;
+  let tasks = [];
+  let lang = 'ro';
+  let calendarDate = new Date();
+  let selectedDate = '';
+  let busy = false;
+
+  const words = {
+    ro: {
+      tagline:'Sarcinile tale, sincronizate în siguranță.', authTitle:'Cont SmartTask', authIntro:'Creează un cont sau conectează-te pentru a-ți sincroniza sarcinile online.', email:'Email', password:'Parolă', login:'Conectare', signup:'Creează cont', logout:'Deconectare',
+      addTitle:'Adaugă o sarcină', taskPlaceholder:'Ce ai de făcut?', add:'+ Adaugă', total:'Total', done:'Finalizate', pending:'În așteptare', overdue:'Întârziate', list:'Sarcinile mele', search:'Caută sarcini...', all:'Toate', filterPending:'În așteptare', filterDone:'Finalizate', filterOverdue:'Întârziate', sortDate:'Sortează după termen', sortPriority:'Sortează după prioritate', newest:'Cele mai noi', calendar:'Calendar', calendarHint:'Selectează o zi pentru a vedea sarcinile scadente.', empty:'Nu există sarcini care să corespundă.', noDayTasks:'Nu ai sarcini cu termen în această zi.', del:'Șterge', edit:'Editează', high:'Ridicată', medium:'Medie', low:'Scăzută', personal:'Personal', work:'Muncă', study:'Studii', other:'Altele', export:'↓ Export', import:'↑ Import',
+      signupSent:'Contul a fost creat. Verifică emailul și confirmă adresa înainte de prima conectare. Dacă nu primești mesajul, verifică folderul Spam.', loginOk:'Conectare reușită.', exported:'Backup exportat.', imported:'Sarcinile au fost importate.', invalidFile:'Fișier JSON invalid sau format nerecunoscut.', confirmImport:'Importul va adăuga sarcinile în contul tău. Continui?', saveError:'Nu am putut salva sarcina.', loadError:'Nu am putut încărca sarcinile.', loginFirst:'Conectează-te pentru a folosi aplicația.',
+      days:['Lu','Ma','Mi','Jo','Vi','Sâ','Du']
+    },
+    en: {
+      tagline:'Your tasks, securely synced.', authTitle:'SmartTask account', authIntro:'Create an account or sign in to sync your tasks online.', email:'Email', password:'Password', login:'Sign in', signup:'Create account', logout:'Sign out',
+      addTitle:'Add a task', taskPlaceholder:'What needs to be done?', add:'+ Add', total:'Total', done:'Completed', pending:'Pending', overdue:'Overdue', list:'My tasks', search:'Search tasks...', all:'All', filterPending:'Pending', filterDone:'Completed', filterOverdue:'Overdue', sortDate:'Sort by due date', sortPriority:'Sort by priority', newest:'Newest first', calendar:'Calendar', calendarHint:'Select a day to see tasks due on it.', empty:'No matching tasks.', noDayTasks:'No tasks are due on this day.', del:'Delete', edit:'Edit', high:'High', medium:'Medium', low:'Low', personal:'Personal', work:'Work', study:'Study', other:'Other', export:'↓ Export', import:'↑ Import',
+      signupSent:'Your account was created. Check your email and confirm your address before signing in. Check your Spam folder if the email does not arrive.', loginOk:'Signed in successfully.', exported:'Backup exported.', imported:'Tasks imported.', invalidFile:'Invalid JSON file or unsupported format.', confirmImport:'This will add the imported tasks to your account. Continue?', saveError:'Could not save the task.', loadError:'Could not load tasks.', loginFirst:'Sign in to use the app.',
+      days:['Mo','Tu','We','Th','Fr','Sa','Su']
+    }
+  };
+  const t = () => words[lang];
+
+  function showMessage(id, text, type='success') {
+    const el = $(id); if (!el) return;
+    el.textContent = text; el.className = 'message ' + type;
+    el.classList.remove('hidden');
   }
-  cell.addEventListener("click",()=>{
-   selectedDate=date;renderCalendar();renderDayTasks();
+  function clearMessage(id) { $(id).classList.add('hidden'); $(id).textContent=''; }
+  function setBusy(value) {
+    busy = value;
+    ['loginBtn','signupBtn','logoutBtn','addBtn','exportBtn','importBtn'].forEach(id => { if ($(id)) $(id).disabled = value; });
+  }
+  function localToday() {
+    const d = new Date();
+    return [d.getFullYear(), String(d.getMonth()+1).padStart(2,'0'), String(d.getDate()).padStart(2,'0')].join('-');
+  }
+  function isOverdue(task) { return !!task.due_date && task.due_date < localToday() && !task.completed; }
+  function friendlyError(error) {
+    const msg = (error && error.message) ? error.message : String(error || 'Eroare necunoscută');
+    if (/Invalid login credentials/i.test(msg)) return 'Email sau parolă incorectă.';
+    if (/Email not confirmed/i.test(msg)) return 'Trebuie să confirmi adresa de email din mesajul primit.';
+    if (/User already registered/i.test(msg)) return 'Există deja un cont cu acest email. Încearcă să te conectezi.';
+    if (/password/i.test(msg) && /at least|weak|short/i.test(msg)) return 'Parola este prea slabă. Folosește cel puțin 8 caractere.';
+    if (/row-level security|permission denied/i.test(msg)) return 'Acces refuzat de regulile bazei de date. Verifică politicile RLS pentru tabelul tasks.';
+    if (/Failed to fetch|NetworkError/i.test(msg)) return 'Eroare de rețea. Verifică conexiunea și încearcă din nou.';
+    return msg;
+  }
+
+  async function signUp() {
+    clearMessage('authMessage');
+    const email = $('email').value.trim(); const password = $('password').value;
+    if (!email || !password) return showMessage('authMessage','Completează emailul și parola.','error');
+    if (password.length < 8) return showMessage('authMessage','Folosește o parolă de cel puțin 8 caractere.','error');
+    setBusy(true);
+    try {
+      const { data, error } = await db.auth.signUp({ email, password, options: { emailRedirectTo: REDIRECT_URL } });
+      if (error) throw error;
+      if (data.session) {
+        showMessage('authMessage', t().loginOk, 'success');
+        await handleSession(data.session);
+      } else {
+        showMessage('authMessage', t().signupSent, 'success');
+      }
+    } catch (e) { showMessage('authMessage', friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  async function signIn() {
+    clearMessage('authMessage');
+    const email = $('email').value.trim(); const password = $('password').value;
+    if (!email || !password) return showMessage('authMessage','Completează emailul și parola.','error');
+    setBusy(true);
+    try {
+      const { data, error } = await db.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      showMessage('authMessage', t().loginOk, 'success');
+      await handleSession(data.session);
+    } catch (e) { showMessage('authMessage', friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  async function signOut() {
+    setBusy(true);
+    try { const { error } = await db.auth.signOut(); if (error) throw error; }
+    catch (e) { showMessage('taskMessage', friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  async function handleSession(session) {
+    currentUser = session && session.user ? session.user : null;
+    const signedIn = !!currentUser;
+    $('authPanel').classList.toggle('hidden', signedIn);
+    $('appArea').classList.toggle('hidden', !signedIn);
+    $('logoutBtn').classList.toggle('hidden', !signedIn);
+    $('userEmail').classList.toggle('hidden', !signedIn);
+    $('userEmail').textContent = signedIn ? currentUser.email : '';
+    if (signedIn) await loadTasks(); else { tasks=[]; render(); }
+  }
+
+  async function loadTasks() {
+    if (!currentUser) return;
+    setBusy(true); clearMessage('taskMessage');
+    try {
+      const { data, error } = await db.from('tasks')
+        .select('id,created_at,user_id,title,priority,category,due_date,completed')
+        .order('created_at', { ascending: false });
+      if (error) throw error;
+      tasks = (data || []).map(normalizeTask);
+      render();
+    } catch (e) { showMessage('taskMessage', t().loadError + ' ' + friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  function normalizeTask(row) {
+    return {
+      id: row.id, created_at: row.created_at, user_id: row.user_id,
+      title: String(row.title || ''), priority: ['high','medium','low'].includes(row.priority) ? row.priority : 'medium',
+      category: ['Personal','Work','Study','Other'].includes(row.category) ? row.category : 'Other',
+      due_date: row.due_date || '', completed: !!row.completed
+    };
+  }
+
+  async function addTask(event) {
+    event.preventDefault(); clearMessage('taskMessage');
+    if (!currentUser) return showMessage('taskMessage', t().loginFirst, 'error');
+    const title = $('taskTitle').value.trim(); if (!title) return;
+    const payload = {
+      user_id: currentUser.id, title: title.slice(0,160), priority: $('priority').value,
+      category: $('category').value, due_date: $('dueDate').value || null, completed: false
+    };
+    setBusy(true);
+    try {
+      const { data, error } = await db.from('tasks').insert(payload)
+        .select('id,created_at,user_id,title,priority,category,due_date,completed').single();
+      if (error) throw error;
+      tasks.unshift(normalizeTask(data));
+      $('taskTitle').value=''; $('dueDate').value=''; render();
+    } catch (e) { showMessage('taskMessage', t().saveError + ' ' + friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  async function setCompleted(task, completed) {
+    clearMessage('taskMessage'); setBusy(true);
+    try {
+      const { data, error } = await db.from('tasks').update({ completed })
+        .eq('id', task.id).select('id,created_at,user_id,title,priority,category,due_date,completed').single();
+      if (error) throw error;
+      Object.assign(task, normalizeTask(data)); render();
+    } catch (e) { showMessage('taskMessage', friendlyError(e), 'error'); await loadTasks(); }
+    finally { setBusy(false); }
+  }
+
+  async function editTask(task) {
+    const title = prompt(lang==='ro'?'Editează sarcina:':'Edit task:', task.title);
+    if (title === null) return;
+    const clean = title.trim(); if (!clean) return;
+    const due = prompt(lang==='ro'?'Termen (YYYY-MM-DD), lasă gol pentru niciun termen:':'Due date (YYYY-MM-DD), leave blank for no due date:', task.due_date || '');
+    if (due === null) return;
+    if (due && !/^\d{4}-\d{2}-\d{2}$/.test(due)) return showMessage('taskMessage','Data trebuie să fie în format YYYY-MM-DD.','error');
+    setBusy(true);
+    try {
+      const { data, error } = await db.from('tasks').update({ title: clean.slice(0,160), due_date: due || null })
+        .eq('id', task.id).select('id,created_at,user_id,title,priority,category,due_date,completed').single();
+      if (error) throw error;
+      Object.assign(task, normalizeTask(data)); render();
+    } catch (e) { showMessage('taskMessage', friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  async function deleteTask(task) {
+    if (!confirm((lang==='ro'?'Ștergi sarcina „':'Delete task “') + task.title + '”?')) return;
+    setBusy(true);
+    try {
+      const { error } = await db.from('tasks').delete().eq('id', task.id);
+      if (error) throw error;
+      tasks = tasks.filter(x => x.id !== task.id); render();
+    } catch (e) { showMessage('taskMessage', friendlyError(e), 'error'); }
+    finally { setBusy(false); }
+  }
+
+  function renderStats() {
+    $('total').textContent = tasks.length;
+    $('completed').textContent = tasks.filter(x=>x.completed).length;
+    $('pending').textContent = tasks.filter(x=>!x.completed).length;
+    $('overdue').textContent = tasks.filter(isOverdue).length;
+  }
+
+  function renderTasks() {
+    const q = $('search').value.toLowerCase().trim(); const filter = $('filter').value; const sort = $('sort').value;
+    let rows = tasks.filter(task => {
+      const match = task.title.toLowerCase().includes(q);
+      const status = filter==='all' || (filter==='done'&&task.completed) || (filter==='pending'&&!task.completed) || (filter==='overdue'&&isOverdue(task));
+      return match && status;
+    });
+    const rank = {high:0,medium:1,low:2};
+    rows.sort((a,b) => sort==='priority' ? rank[a.priority]-rank[b.priority] : sort==='newest' ? new Date(b.created_at||0)-new Date(a.created_at||0) : (a.due_date||'9999').localeCompare(b.due_date||'9999'));
+    const list = $('taskList'); list.replaceChildren(); $('empty').classList.toggle('hidden', rows.length>0);
+    rows.forEach(task => {
+      const row=document.createElement('div'); row.className='task'+(task.completed?' done':'');
+      const check=document.createElement('input'); check.type='checkbox'; check.checked=task.completed; check.setAttribute('aria-label',lang==='ro'?'Marchează finalizată':'Mark completed'); check.addEventListener('change',()=>setCompleted(task,check.checked));
+      const main=document.createElement('div'); main.className='task-main';
+      const name=document.createElement('div'); name.className='task-name'; name.textContent=task.title;
+      const meta=document.createElement('div'); meta.className='meta';
+      const priority=document.createElement('span'); priority.className='tag '+task.priority; priority.textContent=t()[task.priority];
+      const category=document.createElement('span'); category.className='tag'; category.textContent=t()[task.category.toLowerCase()] || task.category;
+      meta.append(priority,category);
+      if (task.due_date) { const due=document.createElement('span'); due.className='tag'; due.textContent=(isOverdue(task)?'⚠ ':'📅 ')+task.due_date; meta.append(due); }
+      main.append(name,meta);
+      const actions=document.createElement('div'); actions.className='task-actions';
+      const edit=document.createElement('button'); edit.className='icon-btn'; edit.type='button'; edit.textContent='✎'; edit.title=t().edit; edit.setAttribute('aria-label',t().edit); edit.addEventListener('click',()=>editTask(task));
+      const del=document.createElement('button'); del.className='icon-btn'; del.type='button'; del.textContent='×'; del.title=t().del; del.setAttribute('aria-label',t().del); del.addEventListener('click',()=>deleteTask(task));
+      actions.append(edit,del); row.append(check,main,actions); list.append(row);
+    });
+  }
+
+  function renderCalendar() {
+    const y=calendarDate.getFullYear(), m=calendarDate.getMonth();
+    $('monthLabel').textContent=new Intl.DateTimeFormat(lang==='ro'?'ro-RO':'en-US',{month:'long',year:'numeric'}).format(calendarDate);
+    const grid=$('calendar'); grid.replaceChildren();
+    t().days.forEach(day=>{const el=document.createElement('div');el.className='day-name';el.textContent=day;grid.append(el);});
+    const offset=(new Date(y,m,1).getDay()+6)%7, count=new Date(y,m+1,0).getDate();
+    for(let i=0;i<offset;i++){const blank=document.createElement('div');grid.append(blank);}
+    for(let d=1;d<=count;d++){
+      const date=[y,String(m+1).padStart(2,'0'),String(d).padStart(2,'0')].join('-');
+      const cell=document.createElement('button');cell.type='button';cell.className='day';cell.textContent=d;
+      if(date===localToday())cell.classList.add('today');if(date===selectedDate)cell.classList.add('selected');
+      const due=tasks.filter(x=>x.due_date===date&&!x.completed);
+      if(due.length){const small=document.createElement('small');small.textContent=due.length+(lang==='ro'?' sarc.':' tasks');cell.append(small);}
+      cell.addEventListener('click',()=>{selectedDate=date;renderCalendar();renderDayTasks();});grid.append(cell);
+    }
+    renderDayTasks();
+  }
+  function renderDayTasks() {
+    const area=$('dayTasks');area.replaceChildren();if(!selectedDate)return;
+    const heading=document.createElement('p');heading.className='muted';heading.textContent=selectedDate;area.append(heading);
+    const due=tasks.filter(x=>x.due_date===selectedDate);
+    if(!due.length){const p=document.createElement('p');p.className='muted';p.textContent=t().noDayTasks;area.append(p);return;}
+    due.forEach(task=>{const p=document.createElement('p');p.textContent=(task.completed?'✓ ':'• ')+task.title;area.append(p);});
+  }
+
+  function render() { renderStats(); renderTasks(); renderCalendar(); }
+
+  function setLanguage() {
+    const x=t();document.documentElement.lang=lang;
+    $('tagline').textContent=x.tagline;$('authTitle').textContent=x.authTitle;$('authIntro').textContent=x.authIntro;
+    $('emailLabel').textContent=x.email;$('passwordLabel').textContent=x.password;$('loginBtn').textContent=x.login;$('signupBtn').textContent=x.signup;$('logoutBtn').textContent=x.logout;
+    $('addTitle').textContent=x.addTitle;$('taskTitle').placeholder=x.taskPlaceholder;$('addBtn').textContent=x.add;
+    $('totalLabel').textContent=x.total;$('doneLabel').textContent=x.done;$('pendingLabel').textContent=x.pending;$('overdueLabel').textContent=x.overdue;$('listTitle').textContent=x.list;
+    $('search').placeholder=x.search;$('filter').options[0].text=x.all;$('filter').options[1].text=x.filterPending;$('filter').options[2].text=x.filterDone;$('filter').options[3].text=x.filterOverdue;
+    $('sort').options[0].text=x.sortDate;$('sort').options[1].text=x.sortPriority;$('sort').options[2].text=x.newest;
+    $('calendarTitle').textContent=x.calendar;$('calendarHint').textContent=x.calendarHint;$('empty').textContent=x.empty;
+    $('exportBtn').textContent=x.export;$('importBtn').textContent=x.import;$('langBtn').textContent=lang==='ro'?'EN':'RO';
+    $('priority').options[0].text=x.medium;$('priority').options[1].text=x.high;$('priority').options[2].text=x.low;
+    $('category').options[0].text=x.personal;$('category').options[1].text=x.work;$('category').options[2].text=x.study;$('category').options[3].text=x.other;
+    render();
+  }
+
+  function exportTasks() {
+    const payload=tasks.map(({title,priority,category,due_date,completed})=>({title,priority,category,due_date,completed}));
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');a.href=url;a.download='smarttask-backup.json';a.click();URL.revokeObjectURL(url);
+    showMessage('taskMessage',t().exported,'success');
+  }
+
+  async function importTasks(file) {
+    try {
+      const data=JSON.parse(await file.text());
+      if(!Array.isArray(data)||!data.every(x=>x&&typeof x.title==='string')) throw new Error('invalid');
+      if(!confirm(t().confirmImport)) return;
+      const payload=data.map(x=>({user_id:currentUser.id,title:x.title.trim().slice(0,160),priority:['high','medium','low'].includes(x.priority)?x.priority:'medium',category:['Personal','Work','Study','Other'].includes(x.category)?x.category:'Other',due_date:typeof x.due_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.due_date)?x.due_date:null,completed:!!x.completed})).filter(x=>x.title);
+      if(!payload.length)return showMessage('taskMessage',t().invalidFile,'error');
+      setBusy(true);const {error}=await db.from('tasks').insert(payload);if(error)throw error;
+      await loadTasks();showMessage('taskMessage',t().imported,'success');
+    } catch(e) { showMessage('taskMessage', e.message==='invalid'?t().invalidFile:friendlyError(e),'error'); }
+    finally { setBusy(false); $('fileInput').value=''; }
+  }
+
+  $('loginBtn').addEventListener('click',signIn);
+  $('signupBtn').addEventListener('click',signUp);
+  $('logoutBtn').addEventListener('click',signOut);
+  $('taskForm').addEventListener('submit',addTask);
+  ['search','filter','sort'].forEach(id=>$(id).addEventListener('input',renderTasks));
+  $('langBtn').addEventListener('click',()=>{lang=lang==='ro'?'en':'ro';setLanguage();});
+  $('prevMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar();});
+  $('nextMonth').addEventListener('click',()=>{calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar();});
+  $('exportBtn').addEventListener('click',exportTasks);
+  $('importBtn').addEventListener('click',()=>$('fileInput').click());
+  $('fileInput').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(file)importTasks(file);});
+  $('password').addEventListener('keydown',e=>{if(e.key==='Enter')signIn();});
+
+  db.auth.onAuthStateChange((_event, session) => {
+    // Avoid awaiting Supabase calls inside this callback; schedule UI/session handling.
+    setTimeout(() => { handleSession(session); }, 0);
   });
-  grid.append(cell);
- }
- renderDayTasks();
-}
-function renderDayTasks(){
- const area=$("dayTasks");area.replaceChildren();
- if(!selectedDate)return;
- const heading=document.createElement("p");
- heading.textContent=selectedDate;area.append(heading);
- const due=tasks.filter(x=>x.due===selectedDate);
- if(!due.length){
-  const empty=document.createElement("p");
-  empty.className="subtitle";empty.textContent=t().noTasks;area.append(empty);return;
- }
- due.forEach(task=>{
-  const line=document.createElement("p");
-  line.textContent=(task.done?"✓ ":"• ")+task.text;
-  area.append(line);
- });
-}
-function render(){
- renderStats();renderTasks();renderCalendar();
-}
-function setLanguage(){
- const x=t();
- document.documentElement.lang=language;
- $("subtitle").textContent=x.subtitle;
- $("formTitle").textContent=x.form;
- $("taskInput").placeholder=x.placeholder;
- $("submitBtn").textContent=x.add;
- $("labelTotal").textContent=x.total;
- $("labelDone").textContent=x.done;
- $("labelPending").textContent=x.pending;
- $("labelOverdue").textContent=x.overdue;
- $("listTitle").textContent=x.list;
- $("search").placeholder=x.search;
- $("filter").options[0].text=x.all;
- $("filter").options[1].text=x.filterPending;
- $("filter").options[2].text=x.filterDone;
- $("filter").options[3].text=x.filterOverdue;
- $("sort").options[0].text=x.sortDate;
- $("sort").options[1].text=x.sortPriority;
- $("sort").options[2].text=x.newest;
- $("calendarTitle").textContent=x.calendar;
- $("calendarHint").textContent=x.hint;
- $("empty").textContent=x.empty;
- $("languageBtn").textContent=language==="ro"?"EN":"RO";
- $("exportBtn").textContent="↓ "+(language==="ro"?"Export":"Export");
- $("importBtn").textContent="↑ "+(language==="ro"?"Import":"Import");
- render();
-}
-$("taskForm").addEventListener("submit",e=>{
- e.preventDefault();
- const text=$("taskInput").value.trim();
- if(!text)return;
- tasks.push({
-  id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),
-  text:text.slice(0,160),done:false,
-  priority:$("priority").value,
-  category:$("category").value,
-  due:$("dueDate").value,
-  created:Date.now()
- });
- $("taskInput").value="";$("dueDate").value="";
- persist();
-});
-["search","filter","sort"].forEach(id=>{
- $(id).addEventListener("input",renderTasks);
-});
-$("languageBtn").addEventListener("click",()=>{
- language=language==="ro"?"en":"ro";setLanguage();
-});
-$("prevMonth").addEventListener("click",()=>{
- calendarDate.setMonth(calendarDate.getMonth()-1);renderCalendar();
-});
-$("nextMonth").addEventListener("click",()=>{
- calendarDate.setMonth(calendarDate.getMonth()+1);renderCalendar();
-});
-$("exportBtn").addEventListener("click",()=>{
- const blob=new Blob([JSON.stringify(tasks,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="smarttask-backup.json";a.click();
- URL.revokeObjectURL(url);
- alert(t().exported);
-});
-$("importBtn").addEventListener("click",()=>$("fileInput").click());
-$("fileInput").addEventListener("change",async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const data=JSON.parse(await file.text());
-  if(!Array.isArray(data)||!data.every(x=>
-   x&&typeof x.text==="string"&&typeof x.done==="boolean"
-  ))throw Error("Invalid");
-  if(!confirm(t().confirmImport))return;
-  tasks=data.map(x=>({
-   id:String(x.id||Date.now()+Math.random()),
-   text:x.text.slice(0,160),done:x.done,
-   priority:["high","medium","low"].includes(x.priority)?x.priority:"medium",
-   category:["Personal","Work","Study","Other"].includes(x.category)?x.category:"Other",
-   due:typeof x.due==="string"?x.due:"",
-   created:Number(x.created)||Date.now()
-  }));
-  persist();alert(t().imported);
- }catch(err){alert(t().invalid);}
- e.target.value="";
-});
-load();setLanguage();
+  db.auth.getSession().then(({data,error})=>{
+    if(error) showMessage('authMessage',friendlyError(error),'error');
+    handleSession(data.session);
+  }).catch(e=>showMessage('authMessage',friendlyError(e),'error'));
+  setLanguage();
+})();
 </script>
 </body>
 </html>
